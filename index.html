@@ -1,800 +1,845 @@
 <!DOCTYPE html>
 <html lang="ku" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BADINI AI — Ultimate Pro Suite</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لینک پارێز</title>
   <style>
     :root {
-      --bg: #050811;
-      --surface: #0b1222;
-      --card: #101a30;
-      --card-2: #0d1629;
-      --border: #203152;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162032;
       --text: #f8fafc;
       --muted: #94a3b8;
+      --border: #334155;
       --accent: #38bdf8;
-      --accent-2: #22d3ee;
-      --low: #22c55e;
-      --med: #f59e0b;
-      --high: #ef4444;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
-      padding: 12px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 10% 0%, rgba(56, 189, 248, 0.17), transparent 42%),
-        radial-gradient(circle at 90% 8%, rgba(34, 211, 238, 0.10), transparent 38%),
-        var(--bg);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
+      line-height: 1.6;
     }
-
-    .app {
-      max-width: 780px;
+    .wrap {
+      max-width: 840px;
       margin: 0 auto;
-      background: rgba(11, 18, 34, 0.95);
+      padding: 18px 14px 56px;
+    }
+    header {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-radius: 14px;
       padding: 16px;
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.6);
-    }
-
-    .topbar {
+      margin-bottom: 14px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+    h1 { margin: 0; font-size: 1.45rem; }
+    .sub { color: var(--muted); font-size: 0.92rem; margin-top: 2px; }
+    .lang-bar {
+      display: flex;
       flex-wrap: wrap;
-    }
-
-    .brand {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 800;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: 0.4px;
-    }
-
-    .tagline { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
-
-    .pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .pill {
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--accent-2);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-    }
-
-    .kpis {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin: 12px 0;
-    }
-    @media (max-width: 520px) {
-      .kpis { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .kpi {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 10px 12px;
-    }
-    .kpi-label { font-size: 11px; color: var(--muted); }
-    .kpi-val { font-size: 18px; font-weight: 800; margin-top: 3px; }
-
-    .nav {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
       gap: 6px;
-      margin-bottom: 12px;
     }
-
-    .nav-btn {
-      padding: 10px 8px;
-      border-radius: 11px;
+    .lang-btn {
+      background: var(--card-2);
+      color: var(--text);
       border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 0.85rem;
+      font-weight: 700;
       cursor: pointer;
     }
-
-    .nav-btn.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #03101d;
-      border-color: transparent;
-      font-weight: 800;
+    .lang-btn.active {
+      background: var(--accent);
+      color: #062033;
+      border-color: var(--accent);
     }
-
-    .panel { display: none; }
-    .panel.active { display: block; }
-
+    .grid-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 640px) {
+      .grid-stats { grid-template-columns: repeat(4, 1fr); }
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .stat .num { font-size: 1.35rem; font-weight: 700; }
+    .stat .lbl { font-size: 0.82rem; color: var(--muted); }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 14px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
+    .row { display: flex; flex-direction: column; gap: 10px; }
+    @media (min-width: 640px) {
+      .row.inline { flex-direction: row; }
     }
-
-    .card h2 { margin: 0; font-size: 15px; color: var(--accent); }
-
-    textarea, input[type="search"], input[type="password"], input[type="text"] {
+    input, select {
       width: 100%;
-      padding: 11px 13px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--card-2);
       color: var(--text);
-      font-size: 13px;
-      outline: none;
-    }
-
-    textarea {
-      min-height: 82px;
-      direction: ltr;
-      text-align: left;
-      resize: vertical;
-    }
-
-    textarea:focus, input:focus { border-color: var(--accent); }
-
-    .toolbar {
-      display: flex;
-      gap: 7px;
-      margin-top: 9px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      padding: 8px 12px;
+      border: 1px solid var(--border);
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
+    button {
+      background: var(--accent);
+      color: #062033;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
-    .btn.primary { background: var(--accent); color: #03101d; border-color: transparent; font-weight: 800; }
-    .btn.danger { color: var(--high); border-color: rgba(239, 68, 68, 0.35); }
-    .btn.good { color: var(--low); border-color: rgba(34, 197, 94, 0.35); }
-
-    .meter {
-      height: 8px;
-      background: #1e293b;
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.danger {
+      background: #7f1d1d;
+      color: #fecaca;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
       border-radius: 999px;
-      overflow: hidden;
-      margin: 8px 0 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
     }
-    .meter > div { height: 100%; width: 0%; transition: width 0.25s ease; }
-
-    .row {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 6px 0;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-      font-size: 13px;
-    }
-    .row:last-child { border-bottom: none; }
-
-    .ltr {
-      direction: ltr;
-      text-align: left;
-      word-break: break-all;
-      color: #cbd5e1;
-      max-width: 72%;
-    }
-
-    .c-low { color: var(--low); font-weight: 700; }
-    .c-med { color: var(--med); font-weight: 700; }
-    .c-high { color: var(--high); font-weight: 700; }
-
-    .scan-box {
+    .b-low { background: rgba(34,197,94,0.18); color: #86efac; }
+    .b-mid { background: rgba(245,158,11,0.18); color: #fde68a; }
+    .b-high { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .result-box {
+      margin-top: 12px;
       background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 12px;
-      margin-top: 10px;
-    }
-
-    .anatomy {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 7px;
-      margin-top: 10px;
-    }
-    .anat-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px;
-      font-size: 11px;
-    }
-    .anat-k { color: var(--muted); display: block; margin-bottom: 3px; }
-    .anat-v { direction: ltr; text-align: left; word-break: break-all; font-weight: 700; color: #e2e8f0; display: block; }
-
-    ul { margin: 8px 0 0; padding-right: 18px; font-size: 13px; line-height: 1.7; }
-
-    .tool-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 9px;
-      margin-top: 10px;
-    }
-    .tool-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px;
+      padding: 12px;
     }
-    .tool-title { font-size: 13px; font-weight: 700; color: var(--accent-2); }
-    .tool-desc { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.55; }
-
-    .check {
-      display: flex;
-      gap: 9px;
-      align-items: flex-start;
-      padding: 7px 0;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.10);
-      font-size: 13px;
-      line-height: 1.6;
-    }
-    .check:last-child { border-bottom: none; }
-
-    .hist-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 11px;
-      border-radius: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      margin-bottom: 7px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .hist-url {
+    .url-clean {
+      word-break: break-all;
       direction: ltr;
       text-align: left;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      color: #cbd5e1;
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin: 6px 0;
     }
-
-    .tag-list { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-    .tag {
-      display: inline-flex;
+    .history-item {
+      border-top: 1px solid var(--border);
+      padding: 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .history-item:first-child { border-top: none; }
+    .meta { font-size: 0.82rem; color: var(--muted); }
+    .check-item {
+      display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      direction: ltr;
+      gap: 8px;
+      padding: 6px 0;
+      font-size: 0.93rem;
     }
-    .tag button {
-      background: none;
-      border: none;
-      color: var(--high);
-      cursor: pointer;
-      padding: 0;
-      font-weight: 800;
+    .check-item input { width: auto; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0284c7;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: none;
+      z-index: 99;
     }
-
-    .toast { margin-top: 7px; font-size: 12px; color: var(--accent-2); min-height: 16px; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 24px;
+    }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="topbar">
+  <div class="wrap">
+    <header>
       <div>
-        <h1 class="brand">BADINI AI</h1>
-        <p class="tagline">Ultimate Pro — پشکنینا هویرا هەمی لینک، ئەپ و وێبسایتان</p>
+        <h1 id="tTitle">لینک پارێز</h1>
+        <div class="sub" id="tSub">پشکنین و چاڤدێریا لینکان</div>
       </div>
-      <div class="pills">
-        <span class="pill">Multi-Link</span>
-        <span class="pill">URL Anatomy</span>
-        <span class="pill">100% Offline</span>
+      <div class="lang-bar" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="badini">بادینی</button>
+        <button type="button" class="lang-btn" data-lang="sorani">سۆرانی</button>
+        <button type="button" class="lang-btn" data-lang="ar">العربية</button>
+        <button type="button" class="lang-btn" data-lang="en">English</button>
       </div>
-    </div>
+    </header>
 
-    <div class="kpis">
-      <div class="kpi"><div class="kpi-label">هژمارا پشکنینان</div><div class="kpi-val" id="kpiTotal">0</div></div>
-      <div class="kpi"><div class="kpi-label">لینکێن مەترسیدار</div><div class="kpi-val c-high" id="kpiHigh">0</div></div>
-      <div class="kpi"><div class="kpi-label">دۆمینێن باوەری / بلۆک</div><div class="kpi-val" id="kpiLists">0</div></div>
-      <div class="kpi"><div class="kpi-label">ئاستێ چەکلیستێ</div><div class="kpi-val" id="kpiCheck">0%</div></div>
-    </div>
+    <section class="grid-stats">
+      <div class="stat"><div class="num" id="stTotal">0</div><div class="lbl" id="tStTotal"></div></div>
+      <div class="stat"><div class="num" id="stHigh">0</div><div class="lbl" id="tStHigh"></div></div>
+      <div class="stat"><div class="num" id="stLists">0</div><div class="lbl" id="tStLists"></div></div>
+      <div class="stat"><div class="num" id="stCheck">0%</div><div class="lbl" id="tStCheck"></div></div>
+    </section>
 
-    <div class="nav">
-      <button class="nav-btn active" onclick="openTab('scan', this)">پشکنینا گشتی</button>
-      <button class="nav-btn" onclick="openTab('lists', this)">باوەری / بلۆک</button>
-      <button class="nav-btn" onclick="openTab('guard', this)">پاراستن و پاسۆرد</button>
-      <button class="nav-btn" onclick="openTab('tools', this)">ئامراز و فێربوون</button>
-    </div>
+    <section class="card">
+      <div class="row inline">
+        <input id="urlInput" type="text" />
+        <button id="scanBtn" type="button"></button>
+        <button id="clearScanBtn" class="secondary" type="button"></button>
+      </div>
+      <div id="scanResults"></div>
+      <div class="actions">
+        <button id="copyReportBtn" class="secondary" type="button"></button>
+      </div>
+    </section>
 
-    <!-- 1. Scan -->
-    <div id="tab-scan" class="panel active">
-      <div class="card">
-        <h2>پشکنینا ئۆتۆماتیک (ئێك لینک یان نامەیەكا پڕ ژ لینکان)</h2>
-        <textarea id="urlInput" placeholder="لینکێ یان نامەكێ ل ڤێرە دانی... (https://... ، www.... ، example.com ، tg://...)" oninput="runScan()"></textarea>
-        <div class="toolbar">
-          <button class="btn primary" onclick="runScan()">پشکنینا خێرا</button>
-          <button class="btn" onclick="pasteClipboard()">لصق</button>
-          <button class="btn" onclick="copyReport()">کۆپیکرنا ڕاپۆرتێ</button>
-          <button class="btn" onclick="exportReport('txt')">داگرتنا TXT</button>
-          <button class="btn" onclick="clearScan()">پاقژکرن</button>
-        </div>
-        <div class="toast" id="toast"></div>
-        <div id="scanResults"></div>
+    <section class="card">
+      <h2 id="tListsTitle" style="margin:0 0 8px;font-size:1.05rem;"></h2>
+      <div class="row inline">
+        <input id="domainInput" type="text" />
+        <select id="listType" style="max-width:190px;">
+          <option value="allow" id="tOptAllow"></option>
+          <option value="block" id="tOptBlock"></option>
+        </select>
+        <button id="addDomainBtn" class="secondary" type="button"></button>
       </div>
+      <div class="meta" id="listsSummary" style="margin-top:8px;"></div>
+    </section>
 
-      <div class="card">
-        <div class="card-head">
-          <h2>مێژوویا پشکنینان</h2>
-          <div style="display:flex; gap:6px;">
-            <button class="btn" onclick="exportReport('json')">Export JSON</button>
-            <button class="btn danger" onclick="clearHistory()">ژێبرنا مێژوویێ</button>
-          </div>
-        </div>
-        <input type="search" id="histSearch" placeholder="گەڕان د ناڤ مێژوویێ دا..." oninput="renderHistory()" style="margin-bottom:8px;">
-        <div id="historyBox"><div class="tool-desc">هێشتا چ لینک نەهاتینە پشکنین.</div></div>
-      </div>
-    </div>
+    <section class="card">
+      <h2 id="tCheckTitle" style="margin:0 0 8px;font-size:1.05rem;"></h2>
+      <div id="checklistArea"></div>
+    </section>
 
-    <!-- 2. Whitelist / Blacklist -->
-    <div id="tab-lists" class="panel">
-      <div class="card">
-        <h2>لیستا باوەریێ (Trusted Domains)</h2>
-        <div class="toolbar" style="margin-top:0;">
-          <input type="text" id="trustInput" placeholder="نموونە: example.com" style="flex:1; direction:ltr; text-align:left;">
-          <button class="btn good" onclick="addDomain('trusted')">زێدەکرن</button>
-        </div>
-        <div class="tag-list" id="trustedTags"></div>
+    <section class="card">
+      <div class="row inline" style="justify-content:space-between;align-items:center;">
+        <h2 id="tHistoryTitle" style="margin:0;font-size:1.05rem;"></h2>
+        <input id="searchInput" style="max-width:260px;" />
       </div>
+      <div class="actions">
+        <button id="exportBtn" class="secondary" type="button">Export JSON</button>
+        <button id="clearBtn" class="danger" type="button"></button>
+      </div>
+      <div id="historyArea" style="margin-top:10px;"></div>
+    </section>
 
-      <div class="card">
-        <h2>لیستا بلۆکێ (Blocked Domains)</h2>
-        <div class="toolbar" style="margin-top:0;">
-          <input type="text" id="blockInput" placeholder="نموونە: fake-login.tk" style="flex:1; direction:ltr; text-align:left;">
-          <button class="btn danger" onclick="addDomain('blocked')">زێدەکرن</button>
-        </div>
-        <div class="tag-list" id="blockedTags"></div>
-      </div>
-    </div>
-
-    <!-- 3. Guard & Password Strength -->
-    <div id="tab-guard" class="panel">
-      <div class="card">
-        <h2>پشکێنەرێ ب هێزییا پاسۆردی (100% Offline)</h2>
-        <input type="password" id="pwInput" placeholder="پاسۆردەكێ تاقی بکە (ناچیتە چ جهی)..." oninput="checkPassword()">
-        <div class="meter"><div id="pwBar"></div></div>
-        <div class="tool-desc" id="pwMsg">درێژی و جۆرێ پیتان دێ ل ڤێرە هێنە هەژمارتن.</div>
-      </div>
-
-      <div class="card">
-        <h2>چەکلیستا پاراستنا هەمی ئەکاونتان</h2>
-        <div id="checklistBox"></div>
-      </div>
-    </div>
-
-    <!-- 4. Tools & Learn -->
-    <div id="tab-tools" class="panel">
-      <div class="card">
-        <h2>لیستا ئامرازێن BADINI AI</h2>
-        <input type="search" id="toolSearch" placeholder="ل ئامرازەكێ بگەڕە..." oninput="renderTools()">
-        <div class="tool-grid" id="toolGrid"></div>
-      </div>
-      <div class="card">
-        <h2>هەنگاوێن فەرمی یێن زڤراندنا ئەکاونتی</h2>
-        <ul>
-          <li>دەستبەجێ پاسۆردێ ئیمەیڵێ سەرەکی بگوهۆڕە و 2FA ل سەر چالاک بکە.</li>
-          <li>ژ ناڤ ئەپێ فەرمی یێ خزمەتگوزارییێ فۆرما Support / Recovery ب کار بینە.</li>
-          <li>سەشنێن چالاک ب پشکنە و هەر ئامێرەكێ نەناس دەر بکە.</li>
-        </ul>
-      </div>
-    </div>
+    <footer id="tFooter"></footer>
   </div>
 
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script>
-    const SHORTENERS = new Set(["bit.ly","tinyurl.com","t.co","rb.gy","cutt.ly","ow.ly","goo.gl","is.gd","buff.ly","s.id","tiny.cc"]);
-    const RISKY_TLDS = new Set(["tk","ml","ga","cf","gq","zip","mov","top","xyz","click","loan","work","buzz"]);
-    const APP_SCHEMES = new Set(["tg:","whatsapp:","intent:","itms-apps:","market:","fb:","snapchat:","tiktok:","mailto:","tel:"]);
-    const LOGIN_WORDS = ["login","signin","verify","security","reset","auth","support","update","wallet","bank","confirm","bonus","free"];
-    const SUS_PARAMS = ["redirect","url","next","return","token","otp","code","password","pass","session","auth"];
+    const STORAGE_KEY = "badini_ai_link_guard_v1";
+    const LANG_KEY = "link_parez_lang_v1";
 
-    const TOOLS = [
-      { title: "پشکنینا چەندین لینکان", desc: "دەرهێنان و پشکنینا هەمی لینکێن د ناڤ ئێك نامێ دا ب خۆ." },
-      { title: "شیکارکرنا هویرا لینکێ", desc: "دیارکرنا Protocol، Host، TLD، Port، و پارامێتەرێن مەترسیدار." },
-      { title: "لیستا باوەری و بلۆکێ", desc: "تۆمارکرنا دۆمینێن تە یێن باوەری و بلۆککری د ناڤ مۆبایلێ دا." },
-      { title: "پشکێنەرێ پاسۆردی", desc: "هەژمارتنا ب هێزییا پاسۆردی ب شێوازێ Offline." },
-      { title: "چەکلیستا ئاسایشێ", desc: "پێنگاڤێن کرداری یێن 2FA و پاراستنا ئیمەیڵ و سەشنان." },
-      { title: "Export TXT / JSON", desc: "داگرتنا ڕاپۆرت و مێژوویێ ب فۆرماتا TXT یان JSON." }
-    ];
+    const I18N = {
+      badini: {
+        htmlLang: "ku", dir: "rtl",
+        title: "لینک پارێز",
+        sub: "پشکنین و چاڤدێریا لینکان",
+        stTotal: "کۆمێ پشکنینان",
+        stHigh: "لینکێن مەترسیدار",
+        stLists: "دۆمینێن لیستێ",
+        stCheck: "ئاستێ چەکلیستێ",
+        urlPlaceholder: "لینکێ خۆ ل ڤێرێ دانە (بۆ نموونە https://example.com)",
+        scan: "ب پشکنە",
+        clearScan: "پاقژ بکە",
+        copyReport: "کۆپیکرنا ڕاپۆرتێ",
+        listsTitle: "لیستا باوەری و بلۆکێ",
+        domainPlaceholder: "دۆمین (بۆ نموونە example.com)",
+        optAllow: "لیستا باوەریێ",
+        optBlock: "لیستا بلۆکێ",
+        add: "زێدە بکە",
+        allowLabel: "باوەری",
+        blockLabel: "بلۆک",
+        empty: "خالی",
+        checkTitle: "چەکلیستا پاراستنێ",
+        historyTitle: "مێژوویا پشکنینان",
+        searchPlaceholder: "لێگەڕین د مێژوویێ دا...",
+        clearHistory: "ژێبرنا مێژوویێ",
+        noHistory: "هیچ پشکنینەك نەهاتییە دیتن.",
+        reportHeader: "لینک پارێز — ڕاپۆرتا پشکنینێ",
+        reportLink: "لینک",
+        reportRisk: "ئاستێ مەترسیێ",
+        reportReasons: "ئەگەر",
+        copied: "ڕاپۆرت هاتە کۆپیکرن.",
+        copyFailed: "نە هاتە کۆپیکرن.",
+        levels: { low: "نزم", mid: "نافهندی", high: "بلند" },
+        checks: {
+          c1: "پشتڕاستبوون ژ HTTPS بەری کلیککرنێ",
+          c2: "پشکنینا دۆمینی ژ Punycode یان ناڤێن وەکی هەڤ",
+          c3: "نەکردنەڤا لینکێن کورتکری بێی پشکنین",
+          c4: "پشکنینا پارامێتەرێن redirect / url / next"
+        },
+        reasons: {
+          empty: "هیچ لینکەك نەهاتییە دانان",
+          badProto: "پروتۆکۆلەكا گەلەك مەترسیدارە",
+          badFormat: "شێوازێ لینکێ نە یێ ئاسایی یە",
+          noHttps: "HTTPS ل سەر نینە",
+          ipHost: "ل جهێ ناڤی IP یێ ڕاستەوخۆ هەیە",
+          punycode: "گومانا Homograph / Punycode هەیە",
+          shortener: "لینکێ کورتکری یە",
+          subdomains: "ژێردۆمینێن زۆر هەنە",
+          badTld: "پاشگرێ دۆمینی گومانلێکری یە",
+          redirect: "پارامێتەرێ ئاراستەکرنا دووبارە تێدایە",
+          creds: "زانیاریێن چوونەژوورێ د لینکێ دا هەنە",
+          blocked: "د لیستا بلۆکێ دا یە",
+          allowed: "د لیستا باوەریێ دا یە",
+          clean: "هیچ نیشانەکا مەترسیێ نەهاتە دیتن"
+        }
+      },
+      sorani: {
+        htmlLang: "ckb", dir: "rtl",
+        title: "لینک پارێز",
+        sub: "پشکنین و چاودێریکردنی بەستەرەکان",
+        stTotal: "کۆی پشکنینەکان",
+        stHigh: "بەستەرە مەترسیدارەکان",
+        stLists: "دۆمەینەکانی لیست",
+        stCheck: "ئاستی چەکلیست",
+        urlPlaceholder: "بەستەرەکەت لێرە دابنێ (وەک https://example.com)",
+        scan: "بپشکنە",
+        clearScan: "پاک بکەرەوە",
+        copyReport: "کۆپیکردنی ڕاپۆرت",
+        listsTitle: "لیستی متمانە و بلۆک",
+        domainPlaceholder: "دۆمەین (وەک example.com)",
+        optAllow: "لیستی متمانە",
+        optBlock: "لیستی بلۆک",
+        add: "زیاد بکە",
+        allowLabel: "متمانە",
+        blockLabel: "بلۆک",
+        empty: "بەتاڵ",
+        checkTitle: "چەکلیستی پاراستن",
+        historyTitle: "مێژووی پشکنینەکان",
+        searchPlaceholder: "گەڕان لە مێژوودا...",
+        clearHistory: "سڕینەوەی مێژوو",
+        noHistory: "هیچ پشکنینێک نەدۆزرایەوە.",
+        reportHeader: "لینک پارێز — ڕاپۆرتی پشکنین",
+        reportLink: "بەستەر",
+        reportRisk: "ئاستی مەترسی",
+        reportReasons: "هۆکار",
+        copied: "ڕاپۆرت کۆپی کرا.",
+        copyFailed: "کۆپی نەکرا.",
+        levels: { low: "نزم", mid: "مامناوەند", high: "بەرز" },
+        checks: {
+          c1: "دڵنیابوون لە HTTPS پێش کرتەکردن",
+          c2: "پشکنینی دۆمەین لە Punycode یان ناوی هاوشێوە",
+          c3: "نەکردنەوەی بەستەری کورتکراو بێ پشکنین",
+          c4: "پشکنینی پارامیتەری redirect / url / next"
+        },
+        reasons: {
+          empty: "هیچ بەستەرێک دانەنراوە",
+          badProto: "پرۆتۆکۆلێکی زۆر مەترسیدارە",
+          badFormat: "شێوازی بەستەرەکە ئاسایی نییە",
+          noHttps: "HTTPS لەسەر نییە",
+          ipHost: "لە جیاتی ناو IP ڕاستەوخۆ بەکارهاتووە",
+          punycode: "گومانی Homograph / Punycode هەیە",
+          shortener: "بەستەری کورتکراوە",
+          subdomains: "ژێردۆمەینی زۆری هەیە",
+          badTld: "پاشگری دۆمەین گوماناوییە",
+          redirect: "پارامیتەری ئاڕاستەکردنەوەی تێدایە",
+          creds: "زانیاری چوونەژوورەوە لە بەستەردایە",
+          blocked: "لە لیستی بلۆکدایە",
+          allowed: "لە لیستی متمانەدایە",
+          clean: "هیچ نیشانەی مەترسی نەبینرا"
+        }
+      },
+      ar: {
+        htmlLang: "ar", dir: "rtl",
+        title: "حارس الروابط",
+        sub: "فحص ومراقبة الروابط",
+        stTotal: "إجمالي الفحوصات",
+        stHigh: "روابط عالية الخطورة",
+        stLists: "نطاقات القوائم",
+        stCheck: "نسبة القائمة",
+        urlPlaceholder: "ألصق الرابط هنا (مثل https://example.com)",
+        scan: "افحص",
+        clearScan: "مسح",
+        copyReport: "نسخ التقرير",
+        listsTitle: "قائمة السماح والحظر",
+        domainPlaceholder: "نطاق (مثل example.com)",
+        optAllow: "قائمة السماح",
+        optBlock: "قائمة الحظر",
+        add: "إضافة",
+        allowLabel: "سماح",
+        blockLabel: "حظر",
+        empty: "فارغ",
+        checkTitle: "قائمة التحقق الأمني",
+        historyTitle: "سجل الفحوصات",
+        searchPlaceholder: "بحث في السجل...",
+        clearHistory: "حذف السجل",
+        noHistory: "لا توجد فحوصات مطابقة.",
+        reportHeader: "حارس الروابط — تقرير الفحص",
+        reportLink: "الرابط",
+        reportRisk: "مستوى الخطورة",
+        reportReasons: "الأسباب",
+        copied: "تم نسخ التقرير.",
+        copyFailed: "تعذر النسخ.",
+        levels: { low: "منخفض", mid: "متوسط", high: "مرتفع" },
+        checks: {
+          c1: "التحقق من HTTPS قبل النقر",
+          c2: "فحص النطاق من Punycode أو الأسماء المتشابهة",
+          c3: "تجنب الروابط المختصرة دون فحص",
+          c4: "فحص معاملات redirect / url / next"
+        },
+        reasons: {
+          empty: "لم يتم إدخال رابط",
+          badProto: "بروتوكول شديد الخطورة",
+          badFormat: "صيغة الرابط غير قياسية",
+          noHttps: "لا يستخدم HTTPS",
+          ipHost: "يستخدم عنوان IP مباشرة",
+          punycode: "اشتباه Homograph / Punycode",
+          shortener: "رابط مختصر",
+          subdomains: "نطاقات فرعية متعددة",
+          badTld: "امتداد نطاق مشبوه",
+          redirect: "يحتوي على معامل إعادة توجيه",
+          creds: "يحتوي على بيانات دخول في الرابط",
+          blocked: "موجود في قائمة الحظر",
+          allowed: "موجود في قائمة السماح",
+          clean: "لم يتم رصد مؤشرات خطر"
+        }
+      },
+      en: {
+        htmlLang: "en", dir: "ltr",
+        title: "Link Parêz",
+        sub: "Link scanning & monitoring",
+        stTotal: "Total Scans",
+        stHigh: "High Risk",
+        stLists: "List Domains",
+        stCheck: "Checklist",
+        urlPlaceholder: "Paste a link here (e.g. https://example.com)",
+        scan: "Scan",
+        clearScan: "Clear",
+        copyReport: "Copy Report",
+        listsTitle: "Allowlist & Blocklist",
+        domainPlaceholder: "Domain (e.g. example.com)",
+        optAllow: "Allowlist",
+        optBlock: "Blocklist",
+        add: "Add",
+        allowLabel: "Allow",
+        blockLabel: "Block",
+        empty: "Empty",
+        checkTitle: "Safety Checklist",
+        historyTitle: "Scan History",
+        searchPlaceholder: "Search history...",
+        clearHistory: "Clear History",
+        noHistory: "No matching scans.",
+        reportHeader: "Link Parêz — Scan Report",
+        reportLink: "Link",
+        reportRisk: "Risk Level",
+        reportReasons: "Reasons",
+        copied: "Report copied.",
+        copyFailed: "Copy failed.",
+        levels: { low: "Low", mid: "Medium", high: "High" },
+        checks: {
+          c1: "Verify HTTPS before clicking",
+          c2: "Check domain for Punycode or lookalikes",
+          c3: "Avoid short links without inspection",
+          c4: "Inspect redirect / url / next parameters"
+        },
+        reasons: {
+          empty: "No link provided",
+          badProto: "High-risk protocol",
+          badFormat: "Non-standard link format",
+          noHttps: "Missing HTTPS",
+          ipHost: "Uses direct IP address",
+          punycode: "Possible Homograph / Punycode",
+          shortener: "Shortened link",
+          subdomains: "Excessive subdomains",
+          badTld: "Suspicious TLD",
+          redirect: "Contains redirect parameter",
+          creds: "Contains credentials in URL",
+          blocked: "Listed in blocklist",
+          allowed: "Listed in allowlist",
+          clean: "No risk indicators found"
+        }
+      }
+    };
 
-    const CHECKS = [
-      "چالاککرنا 2FA ب رێیا ئەپێ Authenticator (نەک ب تنێ SMS).",
-      "بکارئینانا پاسۆردەكێ جیاواز و ب هێز بۆ هەر ئەپ و وێبسایتەكێ.",
-      "پاراستنا ئیمەیڵێ سەرەکی ب پاسۆردێ جیاواز و 2FA.",
-      "پشکنینا Active Sessions / Login Activity و دەرکرنا ئامێرێن نەناس.",
-      "نەدانە کۆدێ Verification یان لینکێن نەناس د چاتێ دا."
-    ];
+    const CHECK_IDS = ["c1", "c2", "c3", "c4"];
+    let currentLang = localStorage.getItem(LANG_KEY) || "badini";
+    if (!I18N[currentLang]) currentLang = "badini";
 
-    const STORAGE_KEY = "badini_ai_ultimate_v1";
-    let state = loadState();
+    let lastResult = null;
     let lastReportText = "";
-    let lastBatchKey = "";
+    let toastTimer = null;
+
+    function t() { return I18N[currentLang]; }
+
+    function setToast(msg) {
+      const el = document.getElementById("toast");
+      clearTimeout(toastTimer);
+      if (!msg) { el.style.display = "none"; el.textContent = ""; return; }
+      el.textContent = msg;
+      el.style.display = "block";
+      toastTimer = setTimeout(() => { el.style.display = "none"; }, 2600);
+    }
+
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escAttr(s) { return esc(s).replace(/'/g, "&#39;"); }
+
+    function cleanMarkdownLink(raw) {
+      if (!raw) return "";
+      const text = String(raw).trim();
+      const mdMatch = text.match(/\[([^\]]+)\]\(([^)]+)\)/);
+      if (mdMatch) return (mdMatch[2] || mdMatch[1]).trim();
+      return text.replace(/^<|>$/g, "");
+    }
+
+    function normalizeUrlForScan(raw) {
+      let cleaned = cleanMarkdownLink(raw);
+      if (!cleaned) return "";
+      if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(cleaned) && !/^(javascript|data|vbscript):/i.test(cleaned)) {
+        cleaned = "https://" + cleaned;
+      }
+      return cleaned;
+    }
+
+    function assessLinkRisk(rawInput, options = {}) {
+      const allowlist = (options.allowlist || []).map(d => d.toLowerCase());
+      const blocklist = (options.blocklist || []).map(d => d.toLowerCase());
+      const cleanUrl = normalizeUrlForScan(rawInput);
+      let score = 0;
+      const reasonKeys = [];
+
+      if (!cleanUrl) {
+        return { url: "", levelKey: "low", score: 0, reasonKeys: ["empty"], host: "", protocol: "" };
+      }
+      if (/^(javascript|data|vbscript):/i.test(cleanUrl)) {
+        return { url: cleanUrl, levelKey: "high", score: 95, reasonKeys: ["badProto"], host: "", protocol: cleanUrl.split(":")[0].toLowerCase() };
+      }
+
+      let parsed;
+      try { parsed = new URL(cleanUrl); } catch {
+        return { url: cleanUrl, levelKey: "mid", score: 55, reasonKeys: ["badFormat"], host: "", protocol: "" };
+      }
+
+      const protocol = parsed.protocol.toLowerCase();
+      const host = parsed.hostname.toLowerCase();
+
+      if (protocol !== "https:") { score += 25; reasonKeys.push("noHttps"); }
+      if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) { score += 35; reasonKeys.push("ipHost"); }
+      if (host.includes("xn--") || /[^\u0000-\u007F]/.test(host)) { score += 40; reasonKeys.push("punycode"); }
+
+      const shorteners = ["bit.ly", "tinyurl.com", "t.co", "goo.gl", "ow.ly", "is.gd", "rb.gy", "cutt.ly"];
+      if (shorteners.some(s => host === s || host.endsWith("." + s))) { score += 25; reasonKeys.push("shortener"); }
+      if (host.split(".").length >= 4) { score += 15; reasonKeys.push("subdomains"); }
+
+      const suspiciousTlds = [".tk", ".ml", ".ga", ".cf", ".gq", ".xyz", ".top", ".click"];
+      if (suspiciousTlds.some(tld => host.endsWith(tld))) { score += 20; reasonKeys.push("badTld"); }
+
+      const redirectParams = ["redirect", "url", "next", "target", "return", "continue", "dest"];
+      if (redirectParams.some(p => parsed.searchParams.has(p))) { score += 20; reasonKeys.push("redirect"); }
+      if (parsed.username || parsed.password) { score += 30; reasonKeys.push("creds"); }
+
+      if (blocklist.some(d => host === d || host.endsWith("." + d))) {
+        score = 100;
+        reasonKeys.unshift("blocked");
+      } else if (allowlist.some(d => host === d || host.endsWith("." + d))) {
+        score = Math.max(0, score - 40);
+        reasonKeys.unshift("allowed");
+      }
+
+      score = Math.max(0, Math.min(100, score));
+      let levelKey = "low";
+      if (score >= 70) levelKey = "high";
+      else if (score >= 35) levelKey = "mid";
+
+      if (!reasonKeys.length) reasonKeys.push("clean");
+
+      return {
+        url: parsed.toString(),
+        levelKey,
+        score,
+        reasonKeys: reasonKeys.slice(0, 3),
+        host,
+        protocol: protocol.replace(":", "")
+      };
+    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            total: parsed.total || 0,
-            high: parsed.high || 0,
-            history: parsed.history || [],
-            checks: parsed.checks || [],
-            trusted: parsed.trusted || [],
-            blocked: parsed.blocked || []
-          };
-        }
-      } catch {}
-      return { total: 0, high: 0, history: [], checks: [], trusted: [], blocked: [] };
-    }
-
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
-    }
-
-    function openTab(id, btn) {
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById("tab-" + id).classList.add("active");
-      btn.classList.add("active");
-    }
-
-    function extractAllUrls(text) {
-      const re = /([a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^\s<>"']+|www\.[^\s<>"']+|\b[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}(?:\/[^\s<>"']*)?)/g;
-      const found = (text || "").match(re) || [];
-      const seen = new Set();
-      const out = [];
-      for (let item of found) {
-        item = item.replace(/[.,;!?)]+$/, "").trim();
-        if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(item)) item = "https://" + item;
-        if (!seen.has(item)) {
-          seen.add(item);
-          out.push(item);
-        }
-      }
-      return out.slice(0, 8);
-    }
-
-    function isIpHost(host) {
-      return /^(\d{1,3}\.){3}\d{1,3}$/.test(host) || host.includes(":");
-    }
-
-    function analyzeOne(candidate) {
-      let parsed;
-      try { parsed = new URL(candidate); } catch { return null; }
-
-      const protocol = (parsed.protocol || "").toLowerCase();
-      const host = (parsed.hostname || "").toLowerCase();
-      const parts = host.split(".").filter(Boolean);
-      const tld = parts.length > 1 ? parts[parts.length - 1] : "-";
-      const port = parsed.port || (protocol === "https:" ? "443" : protocol === "http:" ? "80" : "-");
-      const subs = Math.max(0, parts.length - 2);
-
-      let score = 10;
-      const reasons = [];
-      let kind = "وێبسایت / گشتی";
-
-      const isTrusted = state.trusted.some(d => host === d || host.endsWith("." + d));
-      const isBlocked = state.blocked.some(d => host === d || host.endsWith("." + d));
-
-      if (isBlocked) {
-        score = 98;
-        reasons.push("ئەڤ دۆمینە د لیستا بلۆکا تە دا یە.");
-      } else if (isTrusted) {
-        score = 5;
-        reasons.push("ئەڤ دۆمینە د لیستا باوەرییا تە دا یە.");
-      } else {
-        if (APP_SCHEMES.has(protocol)) {
-          kind = "لینکێ ئەپی (" + protocol + ")";
-          score += 20;
-          reasons.push("لینکێ ڕاستەوخۆ یێ ئەپی یە؛ بەری ڤەکرنێ ژێدەری پشتڕاست بکە.");
-        } else if (protocol !== "https:") {
-          score += 40;
-          reasons.push("لینک ب HTTPS نەهاتییە پاراستن.");
-        }
-
-        if (isIpHost(host)) {
-          kind = "IP Address";
-          score += 45;
-          reasons.push("ل جهێ ناڤێ دۆمینی IP Address هاتییە ب کارئینان.");
-        }
-
-        if (host.includes("xn--")) {
-          score += 45;
-          reasons.push("دۆمین پیتێن Punycode ب کار دئینیت (مەترسییا لێکچوونا پیتان).");
-        }
-
-        if (SHORTENERS.has(host)) {
-          score += 30;
-          reasons.push("لینکێ کورتکری یە؛ جهێ دوماهیێ دیار نینە.");
-        }
-
-        if (RISKY_TLDS.has(tld)) {
-          score += 25;
-          reasons.push("پاشگرێ دۆمینی (." + tld + ") پڕ-گومانە.");
-        }
-
-        if (subs >= 2) {
-          score += 15;
-          reasons.push("هژمارا ساب-دۆمینان زۆرە (" + subs + ").");
-        }
-
-        if (LOGIN_WORDS.some(w => host.includes(w))) {
-          score += 18;
-          reasons.push("دۆمین پەیڤێن چوونا ژوور یان بانگهێشتێ تێدانە.");
-        }
-
-        const paramKeys = Array.from(parsed.searchParams.keys()).map(k => k.toLowerCase());
-        const hitParams = paramKeys.filter(k => SUS_PARAMS.some(s => k.includes(s)));
-        if (hitParams.length) {
-          score += 15;
-          reasons.push("پارامێتەرێن هەستیار هەنە: " + hitParams.slice(0, 4).join(", "));
-        }
-      }
-
-      if (!reasons.length) reasons.push("چ نیشانێن دیار یێن گومانلێکری د پێکهاتەیێ دا نەهاتنە دیتن.");
-
-      score = Math.min(100, Math.max(0, score));
-      let level = "نزم", cls = "c-low", color = "var(--low)";
-      if (score >= 65) { level = "بلند"; cls = "c-high"; color = "var(--high)"; }
-      else if (score >= 35) { level = "ناڤەندی"; cls = "c-med"; color = "var(--med)"; }
-
-      return { candidate, protocol, host, tld, port, subs, path: parsed.pathname || "/", kind, score, level, cls, color, reasons };
-    }
-
-    function runScan() {
-      const raw = document.getElementById("urlInput").value.trim();
-      const wrap = document.getElementById("scanResults");
-      if (!raw) { wrap.innerHTML = ""; return; }
-
-      const urls = extractAllUrls(raw);
-      if (!urls.length) {
-        wrap.innerHTML = '<div class="scan-box"><div class="tool-desc">چ لینکەک د ناڤ دەقێ تە دا نەهاتە دیتن.</div></div>';
-        return;
-      }
-
-      const reports = urls.map(analyzeOne).filter(Boolean);
-      wrap.innerHTML = reports.map(r => `
-        <div class="scan-box">
-          <div class="meter"><div style="width:${r.score}%; background:${r.color};"></div></div>
-          <div class="row"><span>جۆر</span><span>${esc(r.kind)}</span></div>
-          <div class="row"><span>مەترسی</span><span class="${r.cls}">${r.level} (${r.score}/100)</span></div>
-          <div class="anatomy">
-            <div class="anat-item"><span class="anat-k">Protocol</span><span class="anat-v">${esc(r.protocol)}</span></div>
-            <div class="anat-item"><span class="anat-k">Host</span><span class="anat-v">${esc(r.host)}</span></div>
-            <div class="anat-item"><span class="anat-k">TLD / Port</span><span class="anat-v">${esc(r.tld)} / ${esc(r.port)}</span></div>
-            <div class="anat-item"><span class="anat-k">Path</span><span class="anat-v">${esc(r.path)}</span></div>
-          </div>
-          <ul>${r.reasons.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-          ${r.host ? `
-            <div class="toolbar" style="margin-top:8px;">
-              <button class="btn good" onclick="quickMark('${escAttr(r.host)}','trusted')">باوەری</button>
-              <button class="btn danger" onclick="quickMark('${escAttr(r.host)}','blocked')">بلۆک</button>
-            </div>` : ""}
-        </div>
-      `).join("");
-
-      lastReportText = reports.map(r =>
-        `BADINI AI Report\nURL: ${r.candidate}\nHost: ${r.host}\nRisk: ${r.level} (${r.score}/100)\nNotes: ${r.reasons.join(" | ")}`
-      ).join("\n\n---\n\n");
-
-      const batchKey = reports.map(r => `${r.candidate}|${r.score}`).join("||");
-      if (batchKey !== lastBatchKey) {
-        lastBatchKey = batchKey;
-        for (const r of reports) {
-          state.total += 1;
-          if (r.score >= 65) state.high += 1;
-          state.history.unshift({ url: r.candidate, level: r.level, cls: r.cls, score: r.score });
-        }
-        state.history = state.history.slice(0, 20);
-        saveState();
-        renderKPIs();
-        renderHistory();
+        if (!raw) return { history: [], allowlist: [], blocklist: [], checklist: {} };
+        const p = JSON.parse(raw);
+        return {
+          history: Array.isArray(p.history) ? p.history : [],
+          allowlist: Array.isArray(p.allowlist) ? p.allowlist : [],
+          blocklist: Array.isArray(p.blocklist) ? p.blocklist : [],
+          checklist: p.checklist && typeof p.checklist === "object" ? p.checklist : {}
+        };
+      } catch {
+        return { history: [], allowlist: [], blocklist: [], checklist: {} };
       }
     }
 
-    function quickMark(host, type) {
-      const other = type === "trusted" ? "blocked" : "trusted";
-      state[other] = state[other].filter(d => d !== host);
-      if (!state[type].includes(host)) state[type].push(host);
-      saveState();
-      renderLists();
+    let state = loadState();
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+    function badgeClass(levelKey) {
+      if (levelKey === "high") return "b-high";
+      if (levelKey === "mid") return "b-mid";
+      return "b-low";
+    }
+
+    function formatReasons(keys) {
+      const map = t().reasons;
+      return (keys || []).map(k => map[k] || k);
+    }
+
+    function applyLanguage(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      localStorage.setItem(LANG_KEY, lang);
+
+      const d = t();
+      document.documentElement.lang = d.htmlLang;
+      document.documentElement.dir = d.dir;
+      document.title = d.title;
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      document.getElementById("tTitle").textContent = d.title;
+      document.getElementById("tSub").textContent = d.sub;
+      document.getElementById("tStTotal").textContent = d.stTotal;
+      document.getElementById("tStHigh").textContent = d.stHigh;
+      document.getElementById("tStLists").textContent = d.stLists;
+      document.getElementById("tStCheck").textContent = d.stCheck;
+      document.getElementById("urlInput").placeholder = d.urlPlaceholder;
+      document.getElementById("scanBtn").textContent = d.scan;
+      document.getElementById("clearScanBtn").textContent = d.clearScan;
+      document.getElementById("copyReportBtn").textContent = d.copyReport;
+      document.getElementById("tListsTitle").textContent = d.listsTitle;
+      document.getElementById("domainInput").placeholder = d.domainPlaceholder;
+      document.getElementById("tOptAllow").textContent = d.optAllow;
+      document.getElementById("tOptBlock").textContent = d.optBlock;
+      document.getElementById("addDomainBtn").textContent = d.add;
+      document.getElementById("tCheckTitle").textContent = d.checkTitle;
+      document.getElementById("tHistoryTitle").textContent = d.historyTitle;
+      document.getElementById("searchInput").placeholder = d.searchPlaceholder;
+      document.getElementById("clearBtn").textContent = d.clearHistory;
+      document.getElementById("tFooter").textContent = `${d.title} — ${d.sub}`;
+
       renderKPIs();
-      lastBatchKey = "";
-      runScan();
-      setToast(type === "trusted" ? "ل لیستا باوەریێ هاتە زێدەکرن." : "ل لیستا بلۆکێ هاتە زێدەکرن.");
-    }
-
-    function addDomain(type) {
-      const input = document.getElementById(type === "trusted" ? "trustInput" : "blockInput");
-      const val = (input.value || "").trim().toLowerCase().replace(/^https?:\/\//, "").split("/")[0];
-      if (!val || !val.includes(".")) return;
-      quickMark(val, type);
-      input.value = "";
-    }
-
-    function removeDomain(type, domain) {
-      state[type] = state[type].filter(d => d !== domain);
-      saveState();
       renderLists();
-      renderKPIs();
-    }
-
-    function renderLists() {
-      document.getElementById("trustedTags").innerHTML = state.trusted.map(d =>
-        `<span class="tag">${esc(d)} <button onclick="removeDomain('trusted','${escAttr(d)}')">×</button></span>`
-      ).join("") || '<div class="tool-desc">بەتاڵە.</div>';
-
-      document.getElementById("blockedTags").innerHTML = state.blocked.map(d =>
-        `<span class="tag">${esc(d)} <button onclick="removeDomain('blocked','${escAttr(d)}')">×</button></span>`
-      ).join("") || '<div class="tool-desc">بەتاڵە.</div>';
-    }
-
-    function checkPassword() {
-      const pw = document.getElementById("pwInput").value || "";
-      const bar = document.getElementById("pwBar");
-      const msg = document.getElementById("pwMsg");
-      if (!pw) { bar.style.width = "0%"; msg.textContent = "درێژی و جۆرێ پیتان دێ ل ڤێرە هێنە هەژمارتن."; return; }
-      let pts = 0;
-      if (pw.length >= 8) pts += 25;
-      if (pw.length >= 12) pts += 20;
-      if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) pts += 20;
-      if (/\d/.test(pw)) pts += 15;
-      if (/[^a-zA-Z0-9]/.test(pw)) pts += 20;
-      bar.style.width = pts + "%";
-      if (pts >= 80) { bar.style.background = "var(--low)"; msg.textContent = `ب هێزە (${pts}/100).`; }
-      else if (pts >= 50) { bar.style.background = "var(--med)"; msg.textContent = `ناڤەندی یە (${pts}/100) — پیت و هێمایێن زێدەتر بکە.`; }
-      else { bar.style.background = "var(--high)"; msg.textContent = `لاوازە (${pts}/100) — پێدڤی ب گوهۆڕینێ یە.`; }
+      renderChecklist();
+      renderResult(lastResult);
+      renderHistory();
+      renderTools();
     }
 
     function renderKPIs() {
-      document.getElementById("kpiTotal").textContent = state.total;
-      document.getElementById("kpiHigh").textContent = state.high;
-      document.getElementById("kpiLists").textContent = state.trusted.length + state.blocked.length;
-      document.getElementById("kpiCheck").textContent = Math.round((state.checks.length / CHECKS.length) * 100) + "%";
+      document.getElementById("stTotal").textContent = state.history.length;
+      document.getElementById("stHigh").textContent = state.history.filter(h => h.levelKey === "high").length;
+      document.getElementById("stLists").textContent = state.allowlist.length + state.blocklist.length;
+      const done = CHECK_IDS.filter(id => Boolean(state.checklist[id])).length;
+      document.getElementById("stCheck").textContent = Math.round((done / CHECK_IDS.length) * 100) + "%";
     }
 
-    function renderHistory() {
-      const q = (document.getElementById("histSearch").value || "").trim().toLowerCase();
-      const box = document.getElementById("historyBox");
-      const list = state.history.filter(h => h.url.toLowerCase().includes(q) || h.level.toLowerCase().includes(q));
-      if (!list.length) { box.innerHTML = '<div class="tool-desc">چ ئەنجامەک نەهاتە دیتن.</div>'; return; }
-      box.innerHTML = list.map(h => `
-        <div class="hist-item" onclick="loadHist('${escAttr(h.url)}')">
-          <span class="hist-url">${esc(h.url)}</span>
-          <span class="${h.cls}">${esc(h.level)}</span>
+    function renderResult(res) {
+      const area = document.getElementById("scanResults");
+      if (!res) { area.innerHTML = ""; lastReportText = ""; return; }
+      const d = t();
+      const levelLabel = d.levels[res.levelKey] || res.levelKey;
+      const reasons = formatReasons(res.reasonKeys);
+
+      lastReportText = [
+        d.reportHeader,
+        `${d.reportLink}: ${res.url}`,
+        `${d.reportRisk}: ${levelLabel} (${res.score}/100)`,
+        `${d.reportReasons}: ${reasons.join(" • ")}`
+      ].join("\n");
+
+      area.innerHTML = `
+        <div class="result-box">
+          <span class="badge ${badgeClass(res.levelKey)}">${esc(levelLabel)} (${res.score}/100)</span>
+          <div class="url-clean">${esc(res.url)}</div>
+          <div class="meta">Host: ${esc(res.host || "-")} | Protocol: ${esc(res.protocol || "-")}</div>
+          <ul style="margin:8px 0 0;padding-${d.dir === "rtl" ? "right" : "left"}:18px;">
+            ${reasons.map(r => `<li>${esc(r)}</li>`).join("")}
+          </ul>
         </div>
-      `).join("");
+      `;
     }
 
-    function loadHist(url) {
-      document.getElementById("urlInput").value = url;
-      runScan();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function clearHistory() {
-      state.history = [];
-      saveState();
-      renderHistory();
-      setToast("مێژوو هاتە ژێبرن.");
-    }
-
-    function renderTools() {
-      const q = (document.getElementById("toolSearch").value || "").trim().toLowerCase();
-      const filtered = TOOLS.filter(t => t.title.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q));
-      document.getElementById("toolGrid").innerHTML = filtered.map(t => `
-        <div class="tool-item">
-          <div class="tool-title">${esc(t.title)}</div>
-          <div class="tool-desc">${esc(t.desc)}</div>
-        </div>
-      `).join("");
+    function renderLists() {
+      const d = t();
+      document.getElementById("listsSummary").textContent =
+        `${d.allowLabel}: ${state.allowlist.join(", ") || d.empty} | ${d.blockLabel}: ${state.blocklist.join(", ") || d.empty}`;
     }
 
     function renderChecklist() {
-      document.getElementById("checklistBox").innerHTML = CHECKS.map((text, idx) => {
-        const checked = state.checks.includes(idx) ? "checked" : "";
-        return `<label class="check"><input type="checkbox" ${checked} onchange="toggleCheck(${idx})"><span>${esc(text)}</span></label>`;
+      const d = t();
+      const area = document.getElementById("checklistArea");
+      area.innerHTML = CHECK_IDS.map(id => `
+        <label class="check-item">
+          <input type="checkbox" data-id="${escAttr(id)}" ${state.checklist[id] ? "checked" : ""} />
+          <span>${esc(d.checks[id])}</span>
+        </label>
+      `).join("");
+      area.querySelectorAll("input[type=checkbox]").forEach(box => {
+        box.addEventListener("change", () => {
+          state.checklist[box.dataset.id] = box.checked;
+          saveState();
+          renderKPIs();
+        });
+      });
+    }
+
+    function renderHistory() {
+      const d = t();
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const area = document.getElementById("historyArea");
+      const list = state.history.filter(h => {
+        const lvl = (d.levels[h.levelKey] || h.levelKey || "").toLowerCase();
+        return !q || (h.url || "").toLowerCase().includes(q) || lvl.includes(q);
+      });
+      if (!list.length) {
+        area.innerHTML = `<div class="meta">${esc(d.noHistory)}</div>`;
+        return;
+      }
+      area.innerHTML = list.map(h => {
+        const lvl = d.levels[h.levelKey] || h.levelKey;
+        const reasons = formatReasons(h.reasonKeys);
+        return `
+          <div class="history-item">
+            <div>
+              <span class="badge ${badgeClass(h.levelKey)}">${esc(lvl)} (${h.score}/100)</span>
+              <span class="meta" style="margin:0 6px;">${esc(h.time || "")}</span>
+            </div>
+            <div class="url-clean">${esc(h.url)}</div>
+            <div class="meta">${esc(reasons.join(" • "))}</div>
+          </div>
+        `;
       }).join("");
     }
 
-    function toggleCheck(idx) {
-      if (state.checks.includes(idx)) state.checks = state.checks.filter(i => i !== idx);
-      else state.checks.push(idx);
-      saveState();
-      renderKPIs();
-    }
-
-    function exportReport(fmt) {
-      const content = fmt === "json"
-        ? JSON.stringify(state.history, null, 2)
-        : (lastReportText || state.history.map(h => `${h.url} [${h.level}]`).join("\n"));
-      if (!content) return;
-      const blob = new Blob([content], { type: fmt === "json" ? "application/json" : "text/plain;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = fmt === "json" ? "badini-ai-history.json" : "badini-ai-report.txt";
-      a.click();
-      URL.revokeObjectURL(a.href);
-    }
-
-    async function pasteClipboard() {
-      try {
-        const txt = await navigator.clipboard.readText();
-        if (txt) { document.getElementById("urlInput").value = txt; runScan(); }
-      } catch {
-        setToast("لصق ب دەستی د ناڤ بۆکسێ دا بکە.");
-      }
+    function renderTools() {
+      document.getElementById("copyReportBtn").disabled = !lastReportText;
     }
 
     async function copyReport() {
       if (!lastReportText) return;
       try {
         await navigator.clipboard.writeText(lastReportText);
-        setToast("ڕاپۆرت هاتە کۆپیکرن.");
+        setToast(t().copied);
       } catch {
-        setToast("نەهاتە کۆپیکرن.");
+        setToast(t().copyFailed);
       }
     }
 
     function clearScan() {
       document.getElementById("urlInput").value = "";
-      document.getElementById("scanResults").innerHTML = "";
-      lastBatchKey = "";
+      lastResult = null;
+      lastReportText = "";
+      renderResult(null);
+      renderTools();
       setToast("");
     }
 
-    function setToast(msg) { document.getElementById("toast").textContent = msg; }
-    function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
-    function escAttr(s) { return esc(s).replace(/'/g, "&#39;"); }
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
 
-    renderKPIs();
-    renderHistory();
-    renderLists();
-    renderTools();
-    renderChecklist();
+    document.getElementById("scanBtn").addEventListener("click", () => {
+      const raw = document.getElementById("urlInput").value;
+      const res = assessLinkRisk(raw, { allowlist: state.allowlist, blocklist: state.blocklist });
+      lastResult = res;
+      renderResult(res);
+      renderTools();
+      if (res.url) {
+        state.history.unshift({
+          url: res.url,
+          levelKey: res.levelKey,
+          score: res.score,
+          reasonKeys: res.reasonKeys,
+          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        });
+        state.history = state.history.slice(0, 100);
+        saveState();
+        renderKPIs();
+        renderHistory();
+      }
+    });
+
+    document.getElementById("copyReportBtn").addEventListener("click", copyReport);
+    document.getElementById("clearScanBtn").addEventListener("click", clearScan);
+
+    document.getElementById("addDomainBtn").addEventListener("click", () => {
+      const domain = (document.getElementById("domainInput").value || "")
+        .trim().toLowerCase().replace(/^https?:\/\//, "").split("/")[0];
+      const type = document.getElementById("listType").value;
+      if (!domain) return;
+      if (type === "allow") {
+        if (!state.allowlist.includes(domain)) state.allowlist.push(domain);
+        state.blocklist = state.blocklist.filter(d => d !== domain);
+      } else {
+        if (!state.blocklist.includes(domain)) state.blocklist.push(domain);
+        state.allowlist = state.allowlist.filter(d => d !== domain);
+      }
+      document.getElementById("domainInput").value = "";
+      saveState();
+      renderLists();
+      renderKPIs();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderHistory);
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "link-parez-history.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      state.history = [];
+      saveState();
+      renderKPIs();
+      renderHistory();
+    });
+
+    applyLanguage(currentLang);
   </script>
 </body>
 </html>
